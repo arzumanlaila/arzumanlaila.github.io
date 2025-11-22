@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Laila Arzuman — Creative Designer & Digital Solutions</title>
+  <meta name="description" content="Portfolio of Laila Arzuman - Graphic Design, Digital Marketing, SEO, Web Development" />
+  <!-- Google Font & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ========= Theme variables (pastel, girly-professional) ========= */
+    :root{
+      --bg-start: #fff6fb;       /* soft pink cream */
+      --bg-end:   #eef8ff;       /* soft blue */
+      --muted:    #6b6b74;
+      --text:     #2a2a33;
+      --accent1:  #ff7fbf;       /* warm pink */
+      --accent2:  #8a6dcc;       /* lavender */
+      --accent3:  #6fc3e8;       /* teal-ish */
+      --card:     #ffffff;
+      --glass:    rgba(255,255,255,0.6);
+      --radius:   14px;
+      --shadow:   0 10px 30px rgba(41, 39, 59, 0.08);
+      --soft-shadow: 0 6px 20px rgba(41,39,59,0.06);
+      --transition: 300ms cubic-bezier(.2,.8,.2,1);
+    }
+
+    /* ========= Reset & base ========= */
+    *{box-sizing:border-box}
+    html { scroll-behavior:smooth; }
+    body{
+      margin:0;
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, "Helvetica Neue", Arial;
+      color:var(--text);
+      background: linear-gradient(135deg,var(--bg-start) 0%, var(--bg-end) 100%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+    a{ color:inherit; text-decoration:none; }
+    img{ display:block; max-width:100%; height:auto; }
+
+    /* ========= Layout container ========= */
+    .container{
+      width:92%;
+      max-width:1200px;
+      margin:0 auto;
+      padding:0 12px;
+    }
+    header{
+      position:fixed; left:0; right:0; top:0; z-index:999;
+      background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.55));
+      backdrop-filter: blur(6px);
+      box-shadow: var(--soft-shadow);
+      transition:all var(--transition);
+    }
+    .header-inner{ display:flex; align-items:center; justify-content:space-between; height:72px; }
+    .logo{
+      display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.1rem;
+      color:var(--text);
+    }
+    .logo .mark{
+      width:44px; height:44px; border-radius:10px;
+      background: linear-gradient(135deg,var(--accent2),var(--accent1));
+      display:flex; align-items:center; justify-content:center; color:white; font-weight:800; box-shadow:var(--shadow);
+    }
+
+    /* Navigation */
+    nav.nav{ display:flex; align-items:center; gap:28px; }
+    .nav-links{ display:flex; gap:22px; align-items:center; }
+    .nav-links a{
+      font-weight:600; padding:8px 6px; color:var(--muted); border-radius:8px; transition:all var(--transition);
+    }
+    .nav-links a:hover, .nav-links a.active{ color:var(--accent2); transform:translateY(-2px); }
+    .btn-primary{
+      background:linear-gradient(135deg,var(--accent2),var(--accent1));
+      color:white; padding:10px 18px; border-radius:12px; font-weight:700; box-shadow:0 8px 30px rgba(138,108,204,0.18);
+      border: none;
+    }
+
+    /* Hamburger (mobile) */
+    .hamburger{ display:none; width:44px; height:44px; background:var(--card); border-radius:10px; align-items:center; justify-content:center; box-shadow:var(--shadow); cursor:pointer; }
+    .hamburger .bar{ width:22px; height:2px; background:var(--text); display:block; position:relative; transition:all 200ms; }
+    .mobile-menu{ display:none; }
+
+    /* ========= Hero ========= */
+    .hero{
+      padding-top:96px; min-height:100vh; display:grid; grid-template-columns:1fr 460px; gap:36px; align-items:center;
+    }
+    .hero-left{
+      padding:48px 0;
+    }
+    .eyebadge{
+      display:inline-flex; align-items:center; gap:10px; padding:8px 14px; border-radius:40px;
+      background:linear-gradient(90deg, rgba(255,127,191,0.12), rgba(140,108,204,0.08)); color:var(--accent2); font-weight:700;
+      margin-bottom:20px;
+    }
+    h1.hero-title{
+      font-size:2.8rem; margin:6px 0 10px; line-height:1.02;
+      background: linear-gradient(90deg,var(--accent2),var(--accent1)); -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    p.lead{ color:var(--muted); font-size:1.05rem; margin-bottom:18px; max-width:720px; }
+
+    .cta-row{ display:flex; gap:14px; align-items:center; margin-top:8px; }
+    .cta-row .btn{ padding:12px 18px; border-radius:12px; font-weight:700; cursor:pointer; border:none; transition:all var(--transition); }
+    .btn-ghost{ background:transparent; color:var(--muted); border:1px solid rgba(41,39,59,0.06); }
+    .hero-card{
+      position:relative; background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9));
+      border-radius:18px; box-shadow:var(--shadow); padding:28px; overflow:hidden;
+    }
+
+    /* Right hero illustration */
+    .hero-right{ position:relative; display:flex; align-items:center; justify-content:center; }
+    .hero-illustration{
+      width:100%; max-width:420px; border-radius:20px; box-shadow:var(--soft-shadow); overflow:hidden;
+      transform:translateY(0); transition:transform 600ms cubic-bezier(.2,.8,.2,1);
+    }
+
+    /* Decorative shapes */
+    .shape {
+      position:absolute; border-radius:50%; opacity:0.14; filter: blur(22px); transform:translate3d(0,0,0);
+    }
+    .shape.s1{ width:360px; height:360px; top:6%; left:-60px; background:linear-gradient(135deg,var(--accent1),var(--accent2)); }
+    .shape.s2{ width:160px; height:160px; right:8%; top:20%; background:linear-gradient(135deg,var(--accent3),var(--accent2)); }
+    .shape.s3{ width:220px; height:220px; right:-40px; bottom:-30px; background:linear-gradient(135deg,var(--accent1), #ffd8ea); }
+
+    /* ========= Sections ========= */
+    .section{ padding:80px 0; }
+    .section-title{ text-align:center; margin-bottom:40px; }
+    .section-title h2{ font-size:1.9rem; margin-bottom:6px; font-weight:800; }
+    .section-sub{ color:var(--muted); margin-top:6px; }
+
+    /* About: two-column card + skills grid */
+    .about-grid{ display:grid; grid-template-columns:1fr 420px; gap:34px; align-items:center; }
+    .about-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,255,255,0.9));
+      border-radius:16px; padding:26px; box-shadow:var(--soft-shadow);
+    }
+    .skills-grid{
+      display:grid; grid-template-columns:repeat(2, 1fr); gap:14px; margin-top:18px;
+    }
+    .skill{
+      display:flex; gap:12px; align-items:center; padding:12px; border-radius:12px; background: linear-gradient(90deg, rgba(138,108,204,0.04), rgba(255,127,191,0.02));
+      transition:transform var(--transition);
+    }
+    .skill:hover{ transform:translateY(-6px); }
+
+    .about-photo{
+      border-radius:16px; overflow:hidden; box-shadow:var(--shadow); border:6px solid rgba(255,255,255,0.4);
+    }
+
+    /* Services grid (cards) */
+    .services-grid{ 
+      display:grid; 
+      grid-template-columns:repeat(3, 1fr); 
+      gap:22px; 
+    }
+    .service{
+      background:var(--card); border-radius:14px; padding:22px; text-align:left; box-shadow:var(--soft-shadow); transition:transform var(--transition);
+      position:relative; overflow:hidden;
+    }
+    .service:before{
+      content:""; position:absolute; height:6px; left:0; right:0; top:0; background:linear-gradient(90deg,var(--accent2),var(--accent1));
+    }
+    .service:hover{ transform:translateY(-8px); box-shadow:0 18px 40px rgba(41,39,59,0.08); }
+    .service-icon{ font-size:28px; display:inline-block; margin-bottom:12px; color:var(--accent2); }
+
+    /* Hire me platforms */
+    .platforms{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:16px; }
+    .platform{
+      padding:18px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9)); text-align:center; box-shadow:var(--soft-shadow);
+      transition:transform var(--transition);
+    }
+    .platform:hover{ transform:translateY(-8px); background:linear-gradient(135deg,var(--accent2),var(--accent1)); color:white; }
+
+    /* Portfolio masonry-ish grid */
+    .portfolio-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:20px; }
+    .portfolio-item{ position:relative; border-radius:14px; overflow:hidden; box-shadow:var(--soft-shadow); min-height:220px; background:#eee; }
+    .portfolio-item .pic{ width:100%; height:100%; background-size:cover; background-position:center; transition:transform var(--transition); }
+.portfolio-item .overlay{
+  position:absolute; left:0; right:0; bottom:0; padding:18px; background:linear-gradient(180deg, rgba(10,10,10,0.85), rgba(10,10,10,0.4)); color:white; transform:translateY(0);
+  transition:transform var(--transition), opacity var(--transition), background var(--transition);
+}
+.portfolio-item:hover .overlay{
+  background:linear-gradient(180deg, rgba(10,10,10,0.95), rgba(10,10,10,0.6));
+}
+    .portfolio-item:hover .pic{ transform:scale(1.08); }
+    .portfolio-item:hover .overlay{ transform:translateY(0%); opacity:1; }
+
+    /* Stats / counters */
+    .stats{ display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:18px; text-align:center; }
+    .stat-card{ background:linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.94)); padding:20px; border-radius:12px; box-shadow:var(--soft-shadow); }
+    .stat-number{ font-size:2.2rem; font-weight:800; color:var(--accent2); }
+
+
+/* Testimonials carousel with arrows */
+.testimonials-container {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.testimonials{ 
+  display: flex; 
+  gap: 18px; 
+  overflow-x: auto; 
+  padding-bottom: 6px; 
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  
+  /* Hide scrollbar but keep functionality */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+/* Hide scrollbar for Chrome, Safari and Opera */
+.testimonials::-webkit-scrollbar {
+  display: none;
+}
+.testimonial{ 
+  min-width: 320px; 
+  background:var(--card); 
+  padding:22px; 
+  border-radius:12px; 
+  box-shadow:var(--soft-shadow); 
+  flex: 0 0 auto;
+  position:relative; 
+  scroll-snap-align: start;
+}
+.testimonial-nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.testimonial-nav button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--card);
+  border: none;
+  box-shadow: var(--soft-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.testimonial-nav button:hover {
+  background: linear-gradient(135deg, var(--accent2), var(--accent1));
+  color: white;
+  transform: translateY(-2px);
+}
+
+
+
+    /* Contact area */
+    .contact-grid{ display:grid; grid-template-columns:1fr 420px; gap:30px; align-items:center; }
+    .contact-card{ background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.92)); padding:22px; border-radius:12px; box-shadow:var(--soft-shadow); }
+    .contact-item{ display:flex; gap:12px; align-items:center; padding:12px 0; color:var(--muted); }
+
+    .form .form-row{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .form input, .form textarea{
+      width:100%; padding:12px 14px; border-radius:10px; border:1px solid #eaeaea; font-family:inherit; font-size:0.95rem;
+      transition:all var(--transition);
+    }
+    .form textarea{ min-height:140px; resize:vertical; grid-column:1/-1; }
+
+    /* Footer - New Design */
+    footer{ 
+      padding: 60px 0 30px; 
+      background: linear-gradient(135deg, var(--accent2) 0%, var(--accent1) 100%);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      z-index: 0;
+    }
+    .footer-grid{ 
+      display:grid; 
+      grid-template-columns: 2fr 1fr 1fr 1fr; 
+      gap: 30px; 
+      align-items:start; 
+      position: relative;
+      z-index: 1;
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .footer-logo .mark {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+      backdrop-filter: blur(4px);
+    }
+    .footer-about p {
+      opacity: 0.85;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .socials a{ 
+      display:inline-flex; 
+      width:40px; 
+      height:40px; 
+      align-items:center; 
+      justify-content:center; 
+      background:rgba(255, 255, 255, 0.1); 
+      border-radius:8px; 
+      margin-right:10px; 
+      transition: all var(--transition);
+    }
+    .socials a:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-3px);
+    }
+    .footer-links h4 {
+      margin-bottom: 18px;
+      position: relative;
+      padding-bottom: 8px;
+    }
+    .footer-links h4::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 30px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.5);
+    }
+    .footer-links ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+    .footer-links a {
+      opacity: 0.8;
+      transition: all var(--transition);
+    }
+    .footer-links a:hover {
+      opacity: 1;
+      padding-left: 5px;
+    }
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      margin-top: 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+      z-index: 1;
+      opacity: 0.7;
+    }
+
+    /* Back to top */
+    .back-to-top{ position:fixed; right:20px; bottom:24px; width:48px; height:48px; border-radius:12px; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,var(--accent1),var(--accent2)); color:white; box-shadow:var(--shadow); cursor:pointer; z-index:1000; }
+
+    /* Responsive */
+    @media(max-width: 1024px){
+      .hero{ grid-template-columns:1fr; gap:18px; padding-top:96px; }
+      .about-grid, .contact-grid{ grid-template-columns:1fr; }
+      .hero-right{ order:2; display:flex; justify-content:center; }
+      .nav-links{ display:none; }
+      .hamburger{ display:flex; }
+      .mobile-menu{ display:block; position:fixed; left:0; right:0; top:72px; bottom:0; background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(250,250,250,0.98)); padding:24px; z-index:998; transform:translateY(-10px); opacity:0; pointer-events:none; transition:all var(--transition); }
+      .mobile-menu.open{ opacity:1; pointer-events:auto; transform:translateY(0); }
+      .mobile-menu .links{ display:flex; flex-direction:column; gap:12px; }
+      .shape.s1{ display:none; }
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+    }
+
+    /* tiny screens */
+    @media(max-width: 768px){
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+    }
+
+    @media(max-width: 520px){
+      h1.hero-title{ font-size:1.8rem; }
+      .logo{ font-size:0.98rem; }
+    }
+
+    /* small accessibility tweaks */
+    .visually-hidden{ position:absolute!important; height:1px;width:1px; overflow:hidden; clip:rect(1px,1px,1px,1px); white-space:nowrap; }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header id="header">
+    <div class="container header-inner">
+      <div class="logo" aria-label="Laila Arzuman">
+        <div class="mark" aria-hidden="true">LA</div>
+        <div>
+          <div style="font-weight:700">Laila <span style="font-weight:800">Arzuman</span></div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">Creative Designer & Digital Solutions</div>
+        </div>
+      </div>
+
+      <nav class="nav" role="navigation" aria-label="Main Navigation">
+        <div class="nav-links">
+          <a href="#home" class="nav-link active">Home</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#services" class="nav-link">Services</a>
+          <a href="#hire-me" class="nav-link">Hire Me</a>
+          <a href="#portfolio" class="nav-link">Portfolio</a>
+          <a href="#testimonials" class="nav-link">Testimonials</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </div>
+
+        <button class="btn-primary" onclick="location.href='#hire-me'">Hire Me</button>
+
+        <button class="hamburger" aria-label="Open menu" onclick="toggleMobileMenu()">
+          <span class="bar"></span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+      <div class="container">
+        <div class="links">
+          <a href="#home" class="mobile-link" onclick="closeMobileMenu()">Home</a>
+          <a href="#about" class="mobile-link" onclick="closeMobileMenu()">About</a>
+          <a href="#services" class="mobile-link" onclick="closeMobileMenu()">Services</a>
+          <a href="#hire-me" class="mobile-link" onclick="closeMobileMenu()">Hire Me</a>
+          <a href="#portfolio" class="mobile-link" onclick="closeMobileMenu()">Portfolio</a>
+          <a href="#testimonials" class="mobile-link" onclick="closeMobileMenu()">Testimonials</a>
+          <a href="#contact" class="mobile-link" onclick="closeMobileMenu()">Contact</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section id="home" class="hero container">
+      <div class="hero-left">
+        <div class="eyebadge">✨ Creative • Energetic • Precise</div>
+        <h1 class="hero-title">Laila Arzuman</h1>
+        <p class="lead">Creative Designer & Digital Solutions Expert — transforming ideas into visually stunning and effective digital experiences that drive results.</p>
+
+        <div class="cta-row">
+          <button class="btn-primary" onclick="location.href='#hire-me'">Hire Me Today</button>
+          <a class="btn btn-ghost" href="#portfolio">See Portfolio</a>
+        </div>
+
+        <div style="margin-top:22px; color:var(--muted);">
+          <strong>Services:</strong> Graphic Design, Social Media, SMM, Ads, Web Design, SEO, Link Building, Graphics Design, MS Office, Presentations.
+        </div>
+
+        <div style="margin-top:22px; display:flex; gap:12px; align-items:center;">
+          <a class="social mini" href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a class="social mini" href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a class="social mini" href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-card">
+          <img class="hero-illustration" alt="Laila illustration" src="https://i.postimg.cc/mkZXc8qL/img.png">
+          <div class="shape s1" aria-hidden="true"></div>
+          <div class="shape s2" aria-hidden="true"></div>
+          <div class="shape s3" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>About Me</h2>
+          <div class="section-sub">Creative Professional with a Passion for Design</div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card">
+            <h3 style="margin-bottom:8px">Creative Professional with a Passion for Design</h3>
+            <p style="color:var(--muted)">I'm Laila Arzuman, a versatile creative professional with expertise in graphic design, digital marketing, SEO, and web development. With years of experience working with global clients, I bring a unique blend of creativity and technical skills to every project.</p>
+
+            <p style="color:var(--muted)">My strengths lie in delivering high-quality work with excellent communication and quick turnaround times. I believe in building lasting relationships with clients by understanding their vision and translating it into compelling digital experiences.</p>
+
+            <p style="color:var(--muted)">My mission is to help businesses establish a strong online presence through visually appealing designs and effective digital strategies that drive results.</p>
+
+            <h4 style="margin-top:18px">Skills & Expertise</h4>
+            <div class="skills-grid">
+              <div class="skill"><i class="fas fa-palette" style="color:var(--accent2)"></i><div>Graphic Design</div></div>
+              <div class="skill"><i class="fas fa-chart-line" style="color:var(--accent3)"></i><div>Digital Marketing</div></div>
+              <div class="skill"><i class="fas fa-search" style="color:var(--accent1)"></i><div>SEO Optimization</div></div>
+              <div class="skill"><i class="fas fa-code" style="color:#6fc3e8"></i><div>Web Development</div></div>
+              <div class="skill"><i class="fas fa-hashtag" style="color:var(--accent2)"></i><div>Social Media Marketing</div></div>
+              <div class="skill"><i class="fas fa-pen-fancy" style="color:var(--accent1)"></i><div>Content Creation</div></div>
+            </div>
+          </div>
+
+          <div class="about-photo">
+            <img src="https://i.postimg.cc/T2y1V4tX/headshot.png" alt="Laila Arzuman working">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>My Services</h2>
+          <div class="section-sub">Design + Marketing + Web — full package for brands</div>
+        </div>
+
+        <div class="services-grid">
+          <div class="service">
+            <div class="service-icon"><i class="fas fa-palette"></i></div>
+            <h3>Graphics Design</h3>
+            <p style="color:var(--muted)">Professional design solutions for all your visual needs that capture attention and communicate your brand effectively.</p>
+            <ul style="color:var(--muted); margin-top:12px;">
+              <li>Logo & Brand Identity Design</li>
+              <li>Banner & Flyer Design</li>
+              <li>Business Cards & Stationery</li>
+            </ul>
+          </div>
+
+          <div class="service">
+            <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+            <h3>Digital Marketing</h3>
+            <p style="color:var(--muted)">Strategic marketing to grow your online presence, engage your audience, and drive conversions.</p>
+            <ul style="color:var(--muted); margin-top:12px;">
+              <li>Social Media Marketing</li>
+              <li>Ad Campaign Management</li>
+              <li>Content Creation & Strategy</li>
+            </ul>
+          </div>
+
+          <div class="service">
+            <div class="service-icon"><i class="fas fa-search"></i></div>
+            <h3>SEO Services</h3>
+            <p style="color:var(--muted)">Boost your visibility and rankings on search engines to attract more organic traffic and customers.</p>
+            <ul style="color:var(--muted); margin-top:12px;">
+              <li>On-page & Off-page SEO</li>
+              <li>Technical SEO Audits</li>
+              <li>Link Building Strategies</li>
+            </ul>
+          </div>
+
+          <div class="service">
+            <div class="service-icon"><i class="fas fa-file-alt"></i></div>
+            <h3>MS Office Services</h3>
+            <p style="color:var(--muted)">Professional document creation, formatting, and presentation design for all your business needs.</p>
+            <ul style="color:var(--muted); margin-top:12px;">
+              <li>Excel Data Management</li>
+              <li>PowerPoint Presentations</li>
+              <li>Professional Reports</li>
+            </ul>
+          </div>
+
+          <div class="service">
+            <div class="service-icon"><i class="fas fa-code"></i></div>
+            <h3>Web Design & Development</h3>
+            <p style="color:var(--muted)">Custom websites that convert visitors into customers with beautiful design and seamless functionality.</p>
+            <ul style="color:var(--muted); margin-top:12px;">
+              <li>Responsive Website Design</li>
+              <li>WordPress Development</li>
+              <li>eCommerce Solutions</li>
+            </ul>
+          </div>
+          
+          <div class="service">
+            <div class="service-icon"><i class="fas fa-bullhorn"></i></div>
+            <h3>Social Media Management</h3>
+            <p style="color:var(--muted)">Complete social media management to grow your brand presence and engage with your audience.</p>
+            <ul style="color:var(--muted); margin-top:12px;">
+              <li>Content Strategy & Planning</li>
+              <li>Community Management</li>
+              <li>Analytics & Performance Tracking</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HIRE ME -->
+    <section id="hire-me" class="section" style="background:linear-gradient(180deg, rgba(255,255,255,0.0), rgba(255,255,255,0.02));">
+      <div class="container">
+        <div class="section-title">
+          <h2>Hire Me</h2>
+          <div class="section-sub">Available for long-term and project-based work.</div>
+        </div>
+
+        <p style="text-align:center; color:var(--muted); max-width:780px; margin:0 auto 20px;">Available for long-term and project-based work. Hire me on your preferred platform.</p>
+
+        <div class="platforms">
+          <a class="platform" href="#" aria-label="Fiverr"><i class="fab fa-fonticons" style="font-size:20px"></i><div style="margin-top:8px">Fiverr</div></a>
+          <a class="platform" href="#" aria-label="Upwork"><i class="fab fa-upwork" style="font-size:20px"></i><div style="margin-top:8px">Upwork</div></a>
+          <a class="platform" href="#" aria-label="SEOClerks"><i class="fas fa-search-dollar" style="font-size:20px"></i><div style="margin-top:8px">SEOClerks</div></a>
+          <a class="platform" href="#" aria-label="Freelancer"><i class="fas fa-user-tie" style="font-size:20px"></i><div style="margin-top:8px">Freelancer.com</div></a>
+          <a class="platform" href="#" aria-label="DesignCrowd"><i class="fas fa-pencil-alt" style="font-size:20px"></i><div style="margin-top:8px">DesignCrowd</div></a>
+          <a class="platform" href="#" aria-label="Legiit"><i class="fas fa-laptop-code" style="font-size:20px"></i><div style="margin-top:8px">Legiit</div></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>My Portfolio</h2>
+          <div class="section-sub">Selected projects showcasing design, web, and marketing work</div>
+        </div>
+
+        <div class="portfolio-grid">
+          <a class="portfolio-item" href="#" aria-label="Logo Design">
+            <div class="pic" style="background-image:url('https://i.postimg.cc/Pq41LTk5/image.png');"></div>
+            <div class="overlay">
+              <h3 style="margin:0">Logo Design</h3>
+              <p style="margin:6px 0 0">Brand identity for a tech startup</p>
+            </div>
+          </a>
+
+          <a class="portfolio-item" href="#" aria-label="Website Design">
+            <div class="pic" style="background-image:url('https://i.postimg.cc/25VB5vTQ/image.png');"></div>
+            <div class="overlay">
+              <h3 style="margin:0">Website Design</h3>
+              <p style="margin:6px 0 0">Responsive eCommerce website</p>
+            </div>
+          </a>
+
+          <a class="portfolio-item" href="#" aria-label="Social Media Management">
+            <div class="pic" style="background-image:url('https://i.postimg.cc/sDxGVqm4/image.png');"></div>
+            <div class="overlay">
+              <h3 style="margin:0">Social Media Campaign</h3>
+              <p style="margin:6px 0 0">30-day growth strategy</p>
+            </div>
+          </a>
+
+          <a class="portfolio-item" href="#" aria-label="SEO Optimization">
+            <div class="pic" style="background-image:url('https://i.postimg.cc/3NdrT5h8/image.png');"></div>
+            <div class="overlay">
+              <h3 style="margin:0">SEO Optimization</h3>
+              <p style="margin:6px 0 0">Ranking improvement for local business</p>
+            </div>
+          </a>
+
+          <a class="portfolio-item" href="#" aria-label="Brochure Design">
+            <div class="pic" style="background-image:url('https://i.postimg.cc/W1n4g75t/image.png');"></div>
+            <div class="overlay">
+              <h3 style="margin:0">Business Card Design</h3>
+              <p style="margin:6px 0 0">Print materials for real estate agency</p>
+            </div>
+          </a>
+
+          <a class="portfolio-item" href="#" aria-label="Presentation Design">
+            <div class="pic" style="background-image:url('https://i.postimg.cc/DzR3XJkD/image.png');"></div>
+            <div class="overlay">
+              <h3 style="margin:0">Logo Design</h3>
+              <p style="margin:6px 0 0">Business Branding Logo</p>
+            </div>
+          </a>
+          
+          <a class="portfolio-item" href="#" aria-label="Brand Identity">
+            <div class="pic" style="background-image:url('https://i.postimg.cc/L8qyZy94/image.png');"></div>
+            <div class="overlay">
+              <h3 style="margin:0">Illustration Design</h3>
+              <p style="margin:6px 0 0">Complete branding for fashion brand</p>
+            </div>
+          </a>
+          
+          <a class="portfolio-item" href="#" aria-label="Email Marketing">
+            <div class="pic" style="background-image:url('https://i.postimg.cc/fyrczN0x/image.png');"></div>
+            <div class="overlay">
+              <h3 style="margin:0">Link Building</h3>
+              <p style="margin:6px 0 0">Website link building for SEO</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT STATS -->
+    <section id="project-status" class="section" style="padding-top:40px;padding-bottom:40px;">
+      <div class="container">
+        <div class="stats">
+          <div class="stat-card"><div class="stat-number" data-target="150">0</div><div style="color:var(--muted)">Completed Projects</div></div>
+          <div class="stat-card"><div class="stat-number" data-target="120">0</div><div style="color:var(--muted)">Happy Clients</div></div>
+          <div class="stat-card"><div class="stat-number" data-target="8">0</div><div style="color:var(--muted)">Ongoing Projects</div></div>
+          <div class="stat-card"><div class="stat-number" data-target="5">0</div><div style="color:var(--muted)">Years of Experience</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Client Testimonials</h2>
+          <div class="section-sub">What clients say about working with me</div>
+        </div>
+
+        <div class="testimonials-container">
+          <div class="testimonials" id="testimonialsSlider">
+            <div class="testimonial">
+              <p style="color:var(--muted)"><em>"Laila delivered exceptional design work for our company rebranding. <br> Her attention to detail and creative approach exceeded our expectations."</em></p>
+              <div style="display:flex; gap:12px; align-items:center; margin-top:12px;">
+                <div style="width:56px;height:56px;border-radius:50%; overflow:hidden; border:3px solid rgba(138,108,204,0.14)"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=687&q=80" alt=""></div>
+                <div><strong>John Davis</strong><div style="color:var(--muted); font-size:13px">Marketing Director, TechCorp</div></div>
+              </div>
+            </div>
+
+            <div class="testimonial">
+              <p style="color:var(--muted)"><em>"Working with Laila on our SEO strategy was a game-changer for our business. <br> She provided valuable insights and helped us achieve a 40% increase in organic traffic."</em></p>
+              <div style="display:flex; gap:12px; align-items:center; margin-top:12px;">
+                <div style="width:56px;height:56px;border-radius:50%; overflow:hidden; border:3px solid rgba(138,108,204,0.14)"><img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?auto=format&fit=crop&w=687&q=80" alt=""></div>
+                <div><strong>Sarah Roberts</strong><div style="color:var(--muted); font-size:13px">Founder, EcoStore</div></div>
+              </div>
+            </div>
+
+            <div class="testimonial">
+              <p style="color:var(--muted)"><em>"Laila's web development skills are outstanding. <br> She created a beautiful, functional website for<br>our restaurant that perfectly captures our brand essence."</em></p>
+              <div style="display:flex; gap:12px; align-items:center; margin-top:12px;">
+                <div style="width:56px;height:56px;border-radius:50%; overflow:hidden; border:3px solid rgba(138,108,204,0.14)"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=1170&q=80" alt=""></div>
+                <div><strong>Michael Green</strong><div style="color:var(--muted); font-size:13px">Owner, Bistro Central</div></div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="testimonial-nav">
+            <button id="testimonialPrev" aria-label="Previous testimonial">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <button id="testimonialNext" aria-label="Next testimonial">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Get In Touch</h2>
+          <div class="section-sub">Let's start your next project together</div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Let's Work Together</h3>
+            <p style="color:var(--muted)">Feel free to reach out to discuss your project or ask any questions. I'm always excited to take on new challenges and help bring your ideas to life.</p>
+
+            <div class="contact-item">
+              <div style="width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent2),var(--accent1));display:flex;align-items:center;justify-content:center;color:white"><i class="fas fa-envelope"></i></div>
+              <div>
+                <div style="font-weight:700">Email</div>
+                <div style="color:var(--muted)">lailaarzuman.work@gmail.com</div>
+              </div>
+            </div>
+
+            <div style="margin-top:12px;" class="socials">
+              <a href="#" aria-label="facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" aria-label="twitter"><i class="fab fa-twitter"></i></a>
+              <a href="#" aria-label="instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" aria-label="linkedin"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+
+          <div class="contact-card form">
+            <form id="contactForm">
+              <div class="form-row">
+                <input id="name" name="name" placeholder="Your Name" required>
+                <input id="email" name="email" type="email" placeholder="Your Email" required>
+              </div>
+              <input id="subject" name="subject" placeholder="Subject" required style="margin-top:12px">
+              <textarea id="message" name="message" placeholder="Your Message" required style="margin-top:12px"></textarea>
+              <button class="btn-primary" type="submit" style="width:100%; margin-top:12px">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container footer-grid">
+        <div class="footer-about">
+          <div class="footer-logo">
+            <div class="mark">LA</div>
+            <div>
+              <h3 style="margin:0; color:white">Laila Arzuman</h3>
+              <div style="font-size:12px; opacity:0.8">Creative Designer & Digital Solutions</div>
+            </div>
+          </div>
+          <p>Creative Designer & Digital Solutions Expert dedicated to helping businesses establish a strong online presence through innovative design and strategic digital marketing.</p>
+          <div class="socials">
+            <a href="#" aria-label="facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="linkedin"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">Graphic Design</a></li>
+            <li><a href="#services">Digital Marketing</a></li>
+            <li><a href="#services">SEO Services</a></li>
+            <li><a href="#services">Web Development</a></li>
+            <li><a href="#services">Social Media</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Contact Info</h4>
+          <ul>
+            <li>Email: lailaarzuman.work@gmail.com</li>
+            <li>Available for freelance work</li>
+            <li>Global client base</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © 2023 Laila Arzuman. All Rights Reserved.
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- BACK TO TOP -->
+  <div class="back-to-top" id="backToTop" title="Back to top" role="button" aria-label="Back to top" onclick="scrollToTop()" style="display:none;">
+    <i class="fas fa-chevron-up"></i>
+  </div>
+
+  <script>
+    /* ========== Mobile menu toggles ========== */
+    function toggleMobileMenu(){
+      const m = document.getElementById('mobileMenu');
+      m.classList.toggle('open');
+      m.setAttribute('aria-hidden', m.classList.contains('open') ? 'false' : 'true');
+    }
+    function closeMobileMenu(){ document.getElementById('mobileMenu').classList.remove('open'); }
+
+    /* ========== Active nav on scroll ========== */
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section[id]');
+    function updateActiveNav(){
+      let current = '';
+      sections.forEach(s => {
+        const top = s.getBoundingClientRect().top;
+        if(top <= 120) current = s.id;
+      });
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === `#${current}`);
+      });
+    }
+    window.addEventListener('scroll', updateActiveNav);
+    updateActiveNav();
+
+    /* ========== Back to top visibility ========== */
+    const backBtn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if(window.scrollY > 300) backBtn.style.display = 'flex';
+      else backBtn.style.display = 'none';
+    });
+    function scrollToTop(){ window.scrollTo({top:0, behavior:'smooth'}); }
+
+    /* ========== Counter animation ========= */
+    const counters = document.querySelectorAll('.stat-number');
+    const speed = 160;
+    const counterObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          counters.forEach(counter => {
+            const update = () => {
+              const target = +counter.getAttribute('data-target');
+              const count = +counter.innerText;
+              const inc = Math.ceil(target / speed);
+              if(count < target){
+                counter.innerText = Math.min(count + inc, target);
+                setTimeout(update, 20);
+              } else { counter.innerText = target; }
+            };
+            if (+counter.innerText === 0) update();
+          });
+        }
+      });
+    }, {threshold:0.5});
+    const statsSection = document.getElementById('project-status');
+    if(statsSection) counterObserver.observe(statsSection);
+
+    /* ========== Fade-in on scroll for elements with class .reveal ========= */
+    const revealEls = document.querySelectorAll('.service, .testimonial, .portfolio-item, .skill');
+    const rObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if(e.isIntersecting){ e.target.style.opacity = 1; e.target.style.transform = 'translateY(0)'; rObserver.unobserve(e.target); }
+      });
+    }, {threshold: 0.12});
+    revealEls.forEach(el => {
+      el.style.opacity = 0; el.style.transform = 'translateY(12px)'; rObserver.observe(el);
+    });
+
+    /* ========== Testimonial slider ========== */
+const testimonialsSlider = document.getElementById('testimonialsSlider');
+const testimonialPrev = document.getElementById('testimonialPrev');
+const testimonialNext = document.getElementById('testimonialNext');
+
+if (testimonialsSlider && testimonialPrev && testimonialNext) {
+  const testimonials = testimonialsSlider.querySelectorAll('.testimonial');
+  let currentIndex = 0;
+  
+  // Function to scroll to a specific testimonial
+  function scrollToTestimonial(index) {
+    if (index < 0) index = 0;
+    if (index >= testimonials.length) index = testimonials.length - 1;
+    
+    currentIndex = index;
+    
+    // Get the exact position of the testimonial
+    const testimonial = testimonials[index];
+    const position = testimonial.offsetLeft;
+    
+    testimonialsSlider.scrollTo({
+      left: position,
+      behavior: 'smooth'
+    });
+  }
+  
+  testimonialNext.addEventListener('click', () => {
+    if (currentIndex < testimonials.length - 1) {
+      scrollToTestimonial(currentIndex + 1);
+    }
+  });
+  
+  testimonialPrev.addEventListener('click', () => {
+    if (currentIndex > 0) {
+      scrollToTestimonial(currentIndex - 1);
+    }
+  });
+  
+  // Optional: Add keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') {
+      testimonialPrev.click();
+    } else if (e.key === 'ArrowRight') {
+      testimonialNext.click();
+    }
+  });
+}
+
+    /* ========== Contact form: open mail client ========== */
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if(!emailRegex.test(email)){
+        alert('Please enter a valid email address.');
+        return;
+      }
+
+      const mailto = `mailto:lailaarzuman.work@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+message)}`;
+      window.location.href = mailto;
+      this.reset();
+      alert('Your email client will open — if it does not, make sure a default mail app is configured.');
+    });
+
+    /* ========== Smooth highlight for internal anchor links ========== */
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const href = a.getAttribute('href');
+        if(!href || href === '#') return;
+        e.preventDefault();
+        const el = document.querySelector(href);
+        if(!el) return;
+        const rect = el.getBoundingClientRect();
+        const targetY = window.scrollY + rect.top - 72;
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+        // close mobile if open
+        closeMobileMenu();
+      });
+    });
+
+    /* ========== Accessibility: close mobile menu on escape ========== */
+    document.addEventListener('keydown', (ev)=>{
+      if(ev.key === 'Escape') closeMobileMenu();
+    });
+
+    /* ========== On-load slight animations ========= */
+    window.addEventListener('load', ()=>{
+      document.querySelectorAll('.hero-illustration').forEach(el => { el.style.transform = 'translateY(-6px)'; });
+      setTimeout(()=>{ document.querySelectorAll('.portfolio-item').forEach((it,i)=>{ it.style.transitionDelay = (i*60)+'ms'; }); }, 200);
+    });
+  </script>
+</body>
+</html>
